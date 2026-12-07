@@ -7,15 +7,15 @@
 #   decoupled - element thickness (gap) and mechanical propertes are independent
 #   coupled - mechanical properties of each element is known
 # Modeling can treat elements two ways
-#   infinite elements - a continuum model and calculations are in Mathematica notes
-#   discrete elements - randomly generate element thicknesses (gaps), calculations in this code
+#   infinite elements - a continuum model and most calculations are in Mathematica notebook
+#   discrete elements - randomly generate element thicknesses (gaps), most calculations in this code
 # Layers vs Panels
 #   most calculations are for single layer. Figure 9 has one approach to modeling
 #   multilayer panels
 #
 # Running calculations
-#   Click to run the code (development was done in Pycharm, click its run arrow)
-#   Respond to prompts (in Pycharm, click in console area to enter prompts)
+#   Click to run the code (development was done in PyCharm, click its run arrow)
+#   Respond to prompts (in PyCharm, click in console area to respond to prompts)
 #
 # Output is a series of tables. You can copy and paste all text from below the
 #    "Copy from..." line to just before the "Process finished..." line.
@@ -23,11 +23,11 @@
 #      1. Mac User: paste all into PublishPlot (available on the Mac App Store).
 #         Each block provides a separate plot. Lines beginning in '#' are comments
 #         about the table or PublishPlot plotting command (e.g., setColor or setName).
-#      2. For Windows users - the included PublishPlotJ.exe replicates most of PublishPlot.
-#         Paste copied results into a new plotting window.
-#      3. Any user - paste all output into text file, import to spreadsheets software,
+#      2. For Windows users - the included PublishPlotJ.jar replicates most of PublishPlot.
+#         Paste copied results into a new plotting window. Must have java 8 or newer isntalled
+#      3. Any user - paste all output into a text file, import to spreadsheets software,
 #         use that software's plotting options to plot the results. Or export from
-#         spread sheet to your favorite plotting software
+#         spreadsheet to your favorite plotting software
 #    To distinguish plots in PublishPlot or PublishPlotJ, colors are set in the following order
 #      "black", "blue", "red", "darkGreen", "gray", "brown", "magenta", "maroon"
 #    Note that all plots in the paper were created using PutblishPlot for Mac.
@@ -55,16 +55,16 @@ elements = 18       # Number of discrete elements
 reps = 3            # Reps of random calculations
 coupled = 0         # 0 decoupled or 1 coupled
 
-# Paremeters for multilauer panels only
+# Paremeters for multilayer panels only (figure 9)
 pToPlot = 2.5       # max pressure to plot (MPa)
 npts = 100          # number of points in plot
 
 # Output styles 0 = no output
-layerOut = 1        # output cdf and area (if=1) and pressure (always)
+layerOut = 1        # output cdf and area (if=1) and pressure (if >0)
 panelOut = 0        # output panel pressure and area fraction vs pressure
 
 # Which calculation bassed on figure in paper
-print("\nCalculations for modeling thickness effects in CLT layers and panels")
+print("\nCalculations for modeling timber thickness variations in CLT layers and panels")
 print("   by Nairn and Muszynski, 2026")
 
 # figure number for calculations
