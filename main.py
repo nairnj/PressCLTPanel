@@ -46,6 +46,9 @@ Zstd = 0.2          # Gap standard deviation (mm)
 H = -1              # 0 <=H < 1 is linear hardening (-1 for elastic)
 ey = 0.5            # yeild strain (%)
 
+# Distibution (only applies to Figs 3, 6, 8, 9)
+distribution = 0    # 0 for log normal, 1 for normal
+
 # Panel properties
 nlayers = 1         # Number of layers in panel
 ell = 40.           # Max element thickness
@@ -87,7 +90,7 @@ elif fig == 2:
     print(title)
 
     # set parameters needed
-    utils.LnNormalArgs(ell, Emean, Estd, Zmean, Zstd)
+    utils.StatsArgs(ell, Emean, Estd, Zmean, Zstd,0)
     print("\nCopy from below this line to before 'Process finished...' line")
 
     # Pressure plots
@@ -171,7 +174,7 @@ utils.SetDetails(nlayers, reps, elements, coupled, H, ey)
 utils.SetLimits(npts, pToPlot)
 
 # calculate log normal parameters for material properties
-utils.LnNormalArgs(ell, Emean, Estd, Zmean, Zstd)
+utils.StatsArgs(ell, Emean, Estd, Zmean, Zstd, distribution)
 
 # set output style
 utils.SetOuput(layerOut, panelOut)

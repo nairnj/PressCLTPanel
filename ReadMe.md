@@ -1,4 +1,4 @@
-# Modeling for Pressing CLT Panels with Timber Thickness Variations
+# Modeling Pressure and Contact Area When Pressing Cross-Laminated Timber Layers
 
 The projects has python code for all calculations in the paper
 

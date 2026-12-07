@@ -20,12 +20,15 @@ clrs = ["black", "blue", "red", "darkGreen", "gray", "brown", "magenta", "maroon
 cindx = 0
 
 # log normal parameters
+distribution = 0        # 0 = ln norma, other = normal
 ell = 40.
 lnZmedian = 2.
 muZ = .02
 Emean = 1000.
 lnEmedian = 1000.
 muE = 300.
+tmean = 40.
+tstd = .02
 
 H = 1
 ey = 0.5
@@ -91,8 +94,9 @@ def SetDetails(nlayersIn, repsIn, elementsIn, coupledIn, Hin, eyIn):
         print("  Coupled model")
     print("  Replicates: "+str(reps))
 
-def LnNormalArgs(Lmax, EmeanIn, Estd, Zmean, Zstd):
+def StatsArgs(Lmax, EmeanIn, Estd, Zmean, Zstd, dist):
     global Emean, lnEmedian, muE, lnZmedian, muZ, ell
+    global tmean, tstd, distibution
 
     # element max length
     ell = Lmax
@@ -109,12 +113,20 @@ def LnNormalArgs(Lmax, EmeanIn, Estd, Zmean, Zstd):
     lnZmedian = math.log(Zmedian)
     muZ = math.sqrt(math.log(1. + Zcov * Zcov))
 
+    # for normal distibution
+    tstd = Zstd
+    tmean = ell-2*Zstd
+
     # print statistics
+    distribution = dist
     print("\nStatistical Parameters")
     print("  E mean " + str(Emean) + " stddev = " + str(Estd))
-    print("    median " + str(Emedian) + " mu = " + str(muE))
-    print("  Z mean " + str(Zmean) + " stddev = " + str(Zstd))
-    print("    median " + str(Zmedian) + " mu = " + str(muZ))
+    if distribution == 0:
+        print("    median " + str(Emedian) + " mu = " + str(muE))
+        print("  Z mean " + str(Zmean) + " stddev = " + str(Zstd))
+        print("    median " + str(Zmedian) + " mu = " + str(muZ))
+    else:
+        print("  t mean " + str(tmean) + " stddev = " + str(tstd))
 
 
 # Calculate one random panel with current lettings
