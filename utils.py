@@ -32,6 +32,7 @@ tstd = .02
 
 H = 1
 ey = 0.5
+eyell = ey*ell/100.
 
 # plot settings, but only used in panel plots
 #num is number of points for panel plots
@@ -77,6 +78,8 @@ def SetOuput(p1,p2,d1=0, d2=0, d3=0):
     verbose[3] = p1
     verbose[4] = p2
 
+
+# Call after StatsArg so ell is defined
 def SetDetails(nlayersIn, repsIn, elementsIn, coupledIn, Hin, eyIn):
     global nlayers, reps, elements, coupled, H, ey
     nlayers = nlayersIn
@@ -85,6 +88,7 @@ def SetDetails(nlayersIn, repsIn, elementsIn, coupledIn, Hin, eyIn):
     coupled = coupledIn
     H = Hin
     ey = eyIn
+    eyell = ey*ell/100
 
     print("\nCalculation Parameters")
     print("  Calculations for "+str(nlayers)+" layer(s) with "+str(elements)+" elements each")
@@ -93,6 +97,9 @@ def SetDetails(nlayersIn, repsIn, elementsIn, coupledIn, Hin, eyIn):
     else:
         print("  Coupled model")
     print("  Replicates: "+str(reps))
+    if 0 <=H < 1:
+        print("  Linear hardening H: " + str(H) + " yielding at " + str(ey) + "%")
+
 
 def StatsArgs(Lmax, EmeanIn, Estd, Zmean, Zstd, dist):
     global Emean, lnEmedian, muE, lnZmedian, muZ, ell
@@ -142,7 +149,6 @@ def PanelCalcs():
     # process each layer saving results and finding maxX and maxP
     # among all layers
     # -------------------------------------------------------------
-    eyell = ey*ell/100.         # if needed for lienar hardening
     maxX = 0.
     minP = 1.e6
     for i in range(nlayers):
@@ -279,7 +285,7 @@ def PanelCalcs():
     # -------------------------------------------------------------
 
     # first adjust pressure, but only if plotting panel properties
-    if verbose[4] == 1:
+    if verbose[4] > 0:
         minP = 1.01 * pToPlot  # slightly higher to avoid round-off error
         for i in range(nlayers):
             pmax = layerP[i][-1]
@@ -332,20 +338,24 @@ def PanelCalcs():
     if verbose[3] > 0:
         for i in range(nlayers):
             # phi and area fraction (px has gaps abd possible one more)
-            if verbose[3] == 1:
+            if verbose[3] & 1:
                 phis = layerPhi[i]
                 px = layerX[i]
                 print("")
                 print("# x value is deformation (mm)")
-                print("# phi is modified cummulative distibution function in paper")
                 if coupled > 0 :
+                    print("# phi is modified cummulative distibution function in paper")
                     print("# area is fraction in contact")
                     print("#setColor,"+NextColor()+","+NextColor())
+                    print("#setName,phi" + str(i) + ",area" + str(i))
+                    print("0,0,0")
+                    print("0," + str(phis[0]) + "," + str(1. / elements))
                 else:
+                    print("# phi is cummulative distibution function = area in contact")
                     print("#setColor,"+NextColor())
-                print("#setName,phi" + str(i) + ",area" + str(i))
-                print("0,0")
-                print("0," + str(phis[0]) + "," + str(1. / elements))
+                    print("#setName,phi" + str(i))
+                    print("0,0")
+                    print("0," + str(phis[0]))
                 for j in range(1, len(px)):
                     if j < elements:
                         areaj = float(j) / elements
@@ -365,18 +375,19 @@ def PanelCalcs():
                             print("**** phi is not equal to area in decoupled model")
 
             # pressure (px may not be on gaps if nonlinear)
-            pressure = layerP[i]
-            px = layerXP[i]
-            print("")
-            print("# x value is panel deformation")
-            print("# pressures is layer pressure in MPa)")
-            print("#setColor," + NextColor())
-            print("#setName,pressure" + str(i))
-            for j in range(len(px)):
-                print(str(px[j]) + "," + str(pressure[j]))
+            if verbose[3] & 2:
+                pressure = layerP[i]
+                px = layerXP[i]
+                print("")
+                print("# x value is panel deformation")
+                print("# pressure is layer pressure (MPa)")
+                print("#setColor," + NextColor())
+                print("#setName,pressure" + str(i))
+                for j in range(len(px)):
+                    print(str(px[j]) + "," + str(pressure[j]))
 
     # no panel if 1 layers
-    if verbose[4] == 0:
+    if verbose[4] <= 0:
         return
 
     # -------------------------------------------------------------
@@ -440,14 +451,16 @@ def PanelCalcs():
         amin.append(phimin)
 
     # output the results (deformation per layer)
-    print("\n#setColor,gray")
-    print("#setName,Pan_Pressure")
-    for i in range(len(panx)):
-        print(str(panx[i] / nlayers) + "," + str(pressure[i]))
-    print("\n#setColor,gray")
-    print("#setName,Pan_AreaMin")
-    for i in range(len(panx)):
-        print(str(pressure[i]) + "," + str(amin[i]))
+    if verbose[4] & 2:
+        print("\n#setColor,"+NextColor())
+        print("#setName,Pan_Pressure")
+        for i in range(len(panx)):
+            print(str(panx[i] / nlayers) + "," + str(pressure[i]))
+    if verbose[4] & 1:
+        print("\n#setColor"+NextColor())
+        print("#setName,Pan_AreaMin")
+        for i in range(len(panx)):
+            print(str(pressure[i]) + "," + str(amin[i]))
 
 
 # Cumulative log normal distribution function
@@ -464,3 +477,19 @@ def pressureLEI(x):
         return 0.0
     result = quad(cdf, 0.0, x, epsabs=0.0, epsrel=1e-10, limit=200)[0]
     return Emean / ell * result
+
+
+# pressure for linear hardening element and infinte elements
+# is numerically integrates cdf function
+def pressureNLH(x):
+    if x <= 0.0:
+        return 0.0
+    kink = [x - eyell] if x > eyell else None
+    result = quad(lambda u: fp(x - u) * cdf(u), 0.0, x,
+                points=kink, epsabs=0.0, epsrel=1e-10, limit=200)[0]
+    return Emean / ell * result
+
+
+# Piecewise slope
+def fp(u):
+    return 1.0 if u <= eyell else H

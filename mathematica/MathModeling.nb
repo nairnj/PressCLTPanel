@@ -3880,7 +3880,7 @@ Cell["Note that these are all 0.5 when u = ubar.", "Text",
   3.980106824918933*^9, 
   3.9801068254611273`*^9}},ExpressionUUID->"94133224-8a18-496a-b3fc-\
 3a33d0da5576"]
-}, Open  ]],
+}, Closed]],
 
 Cell[CellGroupData[{
 
@@ -5339,7 +5339,7 @@ rerunning above commands with different umean value\
  CellChangeTimes->{{4.0054034551390753`*^9, 
   4.005403597764213*^9}},ExpressionUUID->"0f4846a5-5309-4df7-a670-\
 bf99766c262c"]
-}, Open  ]],
+}, Closed]],
 
 Cell[CellGroupData[{
 
@@ -14325,7 +14325,7 @@ Cell[BoxData[
    3.9817455585488567`*^9, 3.9817458974274187`*^9, 4.0054848087699633`*^9},
  CellLabel->"Out[63]=",ExpressionUUID->"703e2753-ebd2-47a1-bee2-a5262a80c4cb"]
 }, Open  ]]
-}, Closed]],
+}, Open  ]],
 
 Cell[CellGroupData[{
 
@@ -14401,9 +14401,9 @@ Cell[128174, 2283, 1150, 31, 49, "Input",ExpressionUUID->"4e2a6067-871b-4299-919
 Cell[129327, 2316, 90206, 1558, 237, "Output",ExpressionUUID->"3f4aa4bf-cd78-4dfb-9630-44a09680e6b7"]
 }, Open  ]],
 Cell[219548, 3877, 237, 4, 33, "Text",ExpressionUUID->"94133224-8a18-496a-b3fc-3a33d0da5576"]
-}, Open  ]],
+}, Closed]],
 Cell[CellGroupData[{
-Cell[219822, 3886, 298, 4, 53, "Subsection",ExpressionUUID->"e5f60da5-cd56-44c7-bf3c-c30372ed2498"],
+Cell[219822, 3886, 298, 4, 37, "Subsection",ExpressionUUID->"e5f60da5-cd56-44c7-bf3c-c30372ed2498"],
 Cell[220123, 3892, 336, 7, 55, "Text",ExpressionUUID->"9f99ef31-e3b1-456f-bc14-be68e8b12007"],
 Cell[CellGroupData[{
 Cell[220484, 3903, 654, 14, 43, "Input",ExpressionUUID->"5ca1865e-7842-4eda-8a7b-89d4dfc3635f"],
@@ -14438,9 +14438,9 @@ Cell[272307, 5151, 2096, 44, 70, "Input",ExpressionUUID->"8aac0dc4-3524-41e7-83f
 Cell[274406, 5197, 6012, 132, 383, "Output",ExpressionUUID->"a022919a-5e6e-4b0e-9ed9-fe1f6c6a3236"]
 }, Open  ]],
 Cell[280433, 5332, 433, 8, 77, "Text",ExpressionUUID->"0f4846a5-5309-4df7-a670-bf99766c262c"]
-}, Open  ]],
+}, Closed]],
 Cell[CellGroupData[{
-Cell[280903, 5345, 287, 4, 53, "Subsection",ExpressionUUID->"f5ceba52-2d71-48f3-9b63-783b069cb5db"],
+Cell[280903, 5345, 287, 4, 37, "Subsection",ExpressionUUID->"f5ceba52-2d71-48f3-9b63-783b069cb5db"],
 Cell[281193, 5351, 715, 13, 143, "Text",ExpressionUUID->"e647f0ce-9b17-4793-b62a-04fb13af8fa5"],
 Cell[CellGroupData[{
 Cell[281933, 5368, 462, 11, 29, "Input",ExpressionUUID->"c85d7785-038b-492a-8539-616c447b9c25"],
@@ -14604,11 +14604,11 @@ Cell[685279, 13664, 619, 15, 29, "Input",ExpressionUUID->"6560c1c8-5c2b-4a3f-b89
 Cell[685901, 13681, 510, 11, 77, "Text",ExpressionUUID->"4d959527-5408-477d-b72d-c4925b90ab32"],
 Cell[CellGroupData[{
 Cell[686436, 13696, 2263, 46, 49, "Input",ExpressionUUID->"0f9c12db-a831-48e9-84f4-02e61ab25f83"],
-Cell[688702, 13744, 24253, 581, 1181, "Output",ExpressionUUID->"703e2753-ebd2-47a1-bee2-a5262a80c4cb"]
+Cell[688702, 13744, 24253, 581, 1225, "Output",ExpressionUUID->"703e2753-ebd2-47a1-bee2-a5262a80c4cb"]
 }, Open  ]]
-}, Closed]],
+}, Open  ]],
 Cell[CellGroupData[{
-Cell[713004, 14331, 300, 4, 37, "Subsection",ExpressionUUID->"34924926-5d2d-43de-854a-dbc47d800d0e"],
+Cell[713004, 14331, 300, 4, 53, "Subsection",ExpressionUUID->"34924926-5d2d-43de-854a-dbc47d800d0e"],
 Cell[713307, 14337, 178, 3, 33, "Text",ExpressionUUID->"f74d37e8-80fd-42ed-aa22-6e5a4148dd11"]
 }, Closed]],
 Cell[CellGroupData[{

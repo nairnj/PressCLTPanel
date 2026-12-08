@@ -58,20 +58,18 @@ elements = 18       # Number of discrete elements
 reps = 3            # Reps of random calculations
 coupled = 0         # 0 decoupled or 1 coupled
 
-# Paremeters for multilayer panels only (figure 9)
-pToPlot = 2.5       # max pressure to plot (MPa)
-npts = 100          # number of points in plot
-
 # Output styles 0 = no output
-layerOut = 1        # output cdf and area (if=1) and pressure (if >0)
-panelOut = 0        # output panel pressure and area fraction vs pressure
+layerOut = 3        # output cdf and area (bit 1) and/or pressure (bit 2)
+panelOut = 0        # output panel area fraction vs pressure (bit 1) and/or pressure (bit 2)
+pToPlot = 2.5       # max pressure to plot for panelOut only (MPa)
+npts = 100          # number of points in plot for panelOut only
 
 # Which calculation bassed on figure in paper
 print("\nCalculations for modeling timber thickness variations in CLT layers and panels")
 print("   by Nairn and Muszynski, 2026")
 
 # figure number for calculations
-fig = utils.ask_number("\nCalculations for whih figure [1-9]:",  kind=int)
+fig = utils.ask_number("\nCalculations for whih figure [1-9]: ",  kind=int)
 title = None
 msg = None
 
@@ -87,10 +85,10 @@ elif fig == 2:
     Zmean = utils.ask_number("Gap size mean (mm): ")
     Zstd = utils.ask_number("Gap size standard deviation (mm): ")
 
-    print(title)
-
     # set parameters needed
+    print(title)
     utils.StatsArgs(ell, Emean, Estd, Zmean, Zstd,0)
+    utils.SetLimits(npts, pToPlot)
     print("\nCopy from below this line to before 'Process finished...' line")
 
     # Pressure plots
@@ -117,44 +115,94 @@ elif fig == 3:
     elements = utils.ask_number("Number of elements in the layer: ",  kind=int)
     reps = utils.ask_number("Number of replicates: ",  kind=int)
     title = "linear elastic, decoupled, discrete elements"
+    layerOut = utils.ask_number("Plot area (1), pressure (2), or both(3)): ",  kind=int)
+    if layerOut < 1:
+        layerOut = 3
+    # make sure these set to this model
+    nlayers = 1
+    coupled = 0
+    H = -1
 
 elif fig == 4 or fig == 5:
     title = "Upper and lower bounds, infinite elements"
     msg = "See Mathematica notes for symbolic evaluations (some are slow)"
 
 elif fig == 6:
+    title = "linear elastic, coupled, discrete elements"
     elements = utils.ask_number("Number of elements in the layer: ",  kind=int)
     reps = utils.ask_number("Number of replicates: ",  kind=int)
-    layerOut = utils.ask_number("Plot pressure only (>1): ",  kind=int)
+    layerOut = utils.ask_number("Plot area (1), pressure (2), or both(3)): ",  kind=int)
     if layerOut < 1:
-        layerOut = 1
+        layerOut = 3
+    # make sure these set to this mode
+    nlayers = 1
     coupled = 1
-    title = "linear elastic, coupled, discrete elements"
+    H = -1
 
 elif fig == 7:
-    title = "Linear hardening elements, decoupled, infinite elements"
-    msg = "See Mathematica notes for symbolic evaluations)"
+    title = "Linear hardening, decoupled, infinite elements"
+    print("\nNote: See Mathematica notes for symbolic evaluations")
+    print("      This code gets results for one set of parameters")
+    Emean = utils.ask_number("Modulus mean (MPa): ")
+    Zmean = utils.ask_number("Gap size mean (mm): ")
+    Zstd = utils.ask_number("Gap size standard deviation (mm): ")
+    H = utils.ask_number("Linear hardeing parameter [0 to 1]: ")
+    if H>1.:
+        H = 1.
+    ey = utils.ask_number("Yield strina (%): ")
+
+    # set parameters needed
+    print(title)
+    utils.StatsArgs(ell, Emean, Estd, Zmean, Zstd,0)
+    utils.SetDetails(1, 1, 18, 0, H, ey)
+    utils.SetLimits(npts, pToPlot)
+    print("\nCopy from below this line to before 'Process finished...' line")
+
+    # Pressure plots
+    print("\n#setColor,"+utils.NextColor())
+    print("#setName,pressure")
+    step = (.03*ey*ell)/float(npts-1)
+    xs = [i * step for i in range(npts)]
+    pcalc = []
+    for x in xs:
+        press = utils.pressureNLH(x)
+        pcalc.append(press)
+        print(f"{x:.3f}, {press:.6g}")
+
+    # Cross plot for area in contact
+    print("\n#setColor," + utils.NextColor())
+    print("#setName,area")
+    i = 0
+    for x in xs:
+        print(f"{pcalc[i]:.6g}, {utils.cdf(x):.6g}")
+        i += 1
+    sys.exit()
 
 elif fig == 8:
-    title = "Linear hardening elements, decoupled, infinite elements"
+    title = "Linear hardening, decoupled, discrete elements"
     H = utils.ask_number("Linear hardening parameter [0 to 1]: ")
     ey = utils.ask_number("Yield strain (in %): ")
     elements = utils.ask_number("Number of elements in the layer: ",  kind=int)
     reps = utils.ask_number("Number of replicates: ",  kind=int)
-    layerOut = utils.ask_number("Plot pressure only (>1): ",  kind=int)
+    layerOut = utils.ask_number("Plot area (1), pressure (2), or both(3)): ",  kind=int)
     if layerOut < 1:
-        layerOut = 1
+        layerOut = 3
+    # make sure these set to this mode
+    nlayers = 1
+    coupled = 0
 
 elif fig == 9:
     nlayers = utils.ask_number("Number of layers in the panel: ",  kind=int)
     elements = utils.ask_number("Number of elements in each layer: ",  kind=int)
     reps = utils.ask_number("Number of replicates: ",  kind=int)
-    print("Plot resuts for each layer (0 = no, 1 = cdf, area, pressure, 2 = pressure only")
-    layerOut = utils.ask_number("   Layer output options [0 to 2]:",  kind=int)
+    print("Plot resuts for each layer (0 = no, 1 = cdf/area, 2 = pressure, 2 = both")
+    layerOut = utils.ask_number("   Layer output options [0 to 3]:",  kind=int)
     if layerOut < 0:
         layerOut = 0
-    coupled = 1
-    panelOut = 1
+    panelOut = utils.ask_number("Plot panel area (1), pressure (2), or both(3)): ",  kind=int)
+    if panelOut < 1:
+        panelOut = 3
+    coupled = 0
     title = "Linear elastic, coupled, discrete elements, "+str(nlayers)+" layer panel"
 
 else:
