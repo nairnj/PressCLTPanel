@@ -31,7 +31,7 @@ When the code runs, it first asks which calculations to run. The calculation opt
 
 Each option may ask for more input. When all input is done, the calculations will be run and results printed to the console as explained in the next section.
 
-Besides the input parameters requested in the current code, you can change other parameters as well. The most common need is to change the mechanical properties for the timber elements. You can change them by setting `Emean` and `Estd` for mean and standard deviation of the transverse modulus for the timber. See comments in the python code for other parameters that can be changed. By default, the calculations are initialized to reproduce paper calculations.
+The provided code reproduces calculations given in the paper figures. The code, however, can extend to any other parameters relevant to your experimental or plant process conditions. To learn how to run the models in the paper with different parameters, visit the <a href="https://github.com/nairnj/PressCLTPanel/wiki">Home</a> page of this project's wiki pages.
 
 ## Tabular Output
 
@@ -44,7 +44,7 @@ These lines are followed by series of lines with comma-separated values starting
 
 The easiest way to plot the results is to copy from after line starting in "Copy from..." to just above the line starting in "Process finished..." and then paste into a plot window in the Mac App [PublishPlot](https://apps.apple.com/us/app/publishplot/id550861158?mt=12) (available on the Mac App Store). All plots in the paper were created and annotated using PublishPlot.
 
-If you are using a PC (or do not want to purchase PublishPlot), you can alternatively paste the coped tables into PublishPlotJ. A Java jar file for PublishPlotJ is included in the software folder. It has feweer features than PublishPlot but can handle all output options from this project.
+If you are using a PC (or do not want to purchase PublishPlot), you can alternatively paste the coped tables into PublishPlotJ. A Java jar file for PublishPlotJ is included in the software folder. It has fewer features than PublishPlot but can plot all output results from this project.
 
 **Note**: Mathematica tables are output as {{x1,y1},{x2,y2},...{xn,yn}} and each data point can have multiple y values. You can also copy and paste Mathematica tables to a plot window in either PublishPlot or PublishPlotJ to plot all values in that table.
 
@@ -52,8 +52,9 @@ If you prefer to use different plotting tools, you can paste all output into a t
 
 ## Project Files
 
-The files in this project are as follows:
+The key files in this project are as follows:
 
+- `main.py` — main python source code
 - `utils.py` — calculation functions
 - `mathematica/`
     - `MathModeling.nb` - Mathematica notebook with derivations and output for some plots (opens in the free [Wolfram Player](https://www.wolfram.com/player/))
