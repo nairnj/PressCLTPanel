@@ -7,6 +7,8 @@ The projects has python code for all calculations in the paper
 > 
 > By: [John A. Nairn](https://www.cof.orst.edu/cof/wse/faculty/Nairn/) and Lech Muszynski (2026)
 
+This paper has been submitted to Wood Science & Technology. If accepted (there ro elsewhere), a link to the published paper will be added to this "ReadMe" file.
+
 The main project folder has python code. A separate folder has a Mathematica notebook that was used to derive some equations for the paper and to calculate results for some of the plots.
 
 ## Setup python

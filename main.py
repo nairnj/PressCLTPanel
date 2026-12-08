@@ -196,7 +196,7 @@ elif fig == 9:
     elements = utils.ask_number("Number of elements in each layer: ",  kind=int)
     reps = utils.ask_number("Number of replicates: ",  kind=int)
     print("Plot resuts for each layer (0 = no, 1 = cdf/area, 2 = pressure, 2 = both")
-    layerOut = utils.ask_number("   Layer output options [0 to 3]:",  kind=int)
+    layerOut = utils.ask_number("   Layer output options [0 to 3]: ",  kind=int)
     if layerOut < 0:
         layerOut = 0
     panelOut = utils.ask_number("Plot panel area (1), pressure (2), or both(3)): ",  kind=int)
