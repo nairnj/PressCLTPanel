@@ -7,9 +7,9 @@ The projects has python code for all calculations in the paper
 > 
 > By: [John A. Nairn](https://www.cof.orst.edu/cof/wse/faculty/Nairn/) and Lech Muszynski (2026)
 
-This paper has been submitted to Wood Science & Technology. If accepted (there ro elsewhere), a link to the published paper will be added to this "ReadMe" file.
+This paper has been submitted to Wood Science & Technology. If accepted (there or elsewhere), a link to the published paper will be added to this "ReadMe" file.
 
-The main project folder has python code. A separate folder has a Mathematica notebook that was used to derive some equations for the paper and to calculate results for some of the plots.
+The main project folder has python code. A "mathematica" folder has a Mathematica notebook that was used to derive some equations for the paper and to calculate results for some of the plots. A "software" files has a `PublishPlot.jar` file for a Java app can plot all output of the python code. Mac users can alternatively use the Mac app called PublishPlot that has additional features not yet available in the Java jar file. All plots in the above paper were created using the Mac app PublishPlot.
 
 ## Setup python
 
