@@ -1,7 +1,7 @@
 import numpy as np
 import sys
 import math
-from scipy.integrate import quad
+from scipy.integrate import quad, cumulative_trapezoid
 from scipy.special import erfc
 
 # global variables
@@ -22,13 +22,16 @@ cindx = 0
 # log normal parameters
 distribution = 0        # 0 = ln norma, other = normal
 ell = 40.
+Zmedian = None
 lnZmedian = 2.
 muZ = .02
 Emean = 1000.
+Emedia = None
 lnEmedian = 1000.
 muE = 300.
 tmean = 40.
 tstd = .02
+bound = -1.
 
 H = 1
 ey = 0.5
@@ -103,7 +106,7 @@ def SetDetails(nlayersIn, repsIn, elementsIn, coupledIn, Hin, eyIn):
 
 def StatsArgs(Lmax, EmeanIn, Estd, Zmean, Zstd, dist):
     global Emean, lnEmedian, muE, lnZmedian, muZ, ell
-    global tmean, tstd, distibution
+    global tmean, tstd, distibution, Emedian, Zmedian
 
     # element max length
     ell = Lmax
@@ -493,3 +496,102 @@ def pressureNLH(x):
 # Piecewise slope
 def fp(u):
     return 1.0 if u <= eyell else H
+
+
+# Log normal functions
+def pdf(u):
+    return (np.exp(-(np.log(u) - lnZmedian)**2 / (2 * muZ**2))
+            / (u * muZ * np.sqrt(2 * np.pi)))
+
+
+# Get lower (bound=1.) or upper (bound=-1.) for modified Phi functions
+def gambnd(u):
+    if u <= 0.0:
+        return 0.0
+    return Emedian * (u / Zmedian)**(bound*muE / muZ) * pdf(u) / Emean
+
+def FindBounds(maxDeflection):
+    global bound
+
+    # grid of x values
+    xs = np.linspace(0.0, maxDeflection, npts)
+
+    # GamStar\ at every grid point: integrate each small interval once, then add up
+    bound = 1
+    pieces = [quad(gambnd, a, b, epsabs=0.0, epsrel=1e-10)[0]
+              for a, b in zip(xs[:-1], xs[1:])]
+    gamstar = np.concatenate(([0.0], np.cumsum(pieces)))
+    pressLB = Emean / ell * cumulative_trapezoid(gamstar, xs, initial=0.0)
+
+    # GamStar\ at every grid point: integrate each small interval once, then add up
+    bound = -1
+    pieces = [quad(gambnd, a, b, epsabs=0.0, epsrel=1e-10)[0]
+              for a, b in zip(xs[:-1], xs[1:])]
+    gamstar = np.concatenate(([0.0], np.cumsum(pieces)))
+    pressUB = Emean / ell * cumulative_trapezoid(gamstar, xs, initial=0.0)
+
+    # output and plot
+    #for x, p in zip(xs, press):
+    #    print(f"{x:.3f}, {p:.6g}")
+
+    print("\n# x is deformation (mm)")
+    clr1 = NextColor()
+    clr2 = NextColor()
+    print("#setColor," + clr1 + "," + clr2)
+    print("#setName,pressureLB,pressureUB")
+    i = 0
+    for x in xs:
+        print(f"{x:.3f}, {pressLB[i]:.6g}, {pressUB[i]:.6g}")
+        i += 1
+
+    print("\n# x is pressure (MPa)")
+    print("#setColor," + clr1 + "," + clr2)
+    print("#setName,areaLB,areaUB")
+    i = 0
+    for x in xs:
+        area = cdf(x)
+        if pressLB[i] == pressUB[i]:
+            print(f"{pressLB[i]:.6g}, {area:.6g}, {area:.6g}")
+        else:
+            print(f"{pressLB[i]:.6g}, {area:.6g}")
+            print(f"{pressUB[i]:.6g},, {area:.6g}")
+        i += 1
+
+
+# Reproduce plots for figure 4 in paper
+def FindBoundsPrelim(maxGap):
+    global bound
+
+    # grid of x values
+    xs = np.linspace(0.0, maxGap, npts)
+
+    print("\n# x is gap spacing (mm)")
+    clr1 = NextColor()
+    clr2 = NextColor()
+    clr3 = NextColor()
+    print("#setColor," + clr1 + "," + clr2 + "," + clr3)
+    print("#setName,E_LB,E_UB,Emean")
+    for i in range(npts-1):
+        x = xs[i+1]
+        ufract = (x/Zmedian)**(muE/muZ)
+        ELB = Emedian*ufract
+        EUB = Emedian/ufract
+        print(f"{x:.3f}, {ELB:.2f}, {EUB:.2f}, {Emean:.2f}")
+
+    # LB phi*
+    bound = 1
+    pieces = [quad(gambnd, a, b, epsabs=0.0, epsrel=1e-10)[0]
+              for a, b in zip(xs[:-1], xs[1:])]
+    gamLB = np.concatenate(([0.0], np.cumsum(pieces)))
+
+    # UB phi*
+    bound = -1
+    pieces = [quad(gambnd, a, b, epsabs=0.0, epsrel=1e-10)[0]
+              for a, b in zip(xs[:-1], xs[1:])]
+    gamUB = np.concatenate(([0.0], np.cumsum(pieces)))
+
+    print("\n# x is gap spacing (mm)")
+    print("#setColor," + clr1 + "," + clr2 + "," + clr3)
+    print("#setName,Phi*_LB,Phi*UB_UB,Phi")
+    for i in range(npts):
+        print(f"{xs[i]:.3f}, {gamLB[i]:.4f}, {gamUB[i]:.4f}, {cdf(xs[i]):.4f}")

@@ -1,15 +1,15 @@
-# Modeling Pressure and Contact Area When Pressing Cross-Laminated Timber Layers
+# Modeling Pressure and Contact Area When Pressing Cross Laminated Timber Layers
 
-The projects has python code for all calculations in the paper
+The project has python code that can both reproduce all figures in the paper
 
 > Modeling the Role of Lamella Thickness Variations When Fabricating
 > Cross Laminated Timber Panels
 > 
 > By: [John A. Nairn](https://www.cof.orst.edu/cof/wse/faculty/Nairn/) and Lech Muszynski (2026)
 
-This paper has been submitted to Wood Science & Technology. If accepted (there or elsewhere), a link to the published paper will be added to this "ReadMe" file.
+as well as extend all modeling methods to any user=preferred input properties. The paper has been submitted to Wood Science & Technology. If accepted (there or elsewhere), a link to the published paper will be added to this "ReadMe" file.
 
-The main project folder has python code. A "mathematica" folder has a Mathematica notebook that was used to derive some equations for the paper and to calculate results for some of the plots.
+The main project folder has python code. A "mathematica" folder has a Mathematica notebook that was used to derive some equations for prepare some plots for the paper. Python code is provided here to reproduce any Mathematica commands used to generate figure plots.
 
 ## Setup python
 
@@ -27,11 +27,11 @@ If not using PyCharm, you can run directly in python using
 
     python main.py
 
-When the code runs, it first asks which calculations to run. The calculation options are based on the figures in the paper. Enter figure number for the desired calculation. If you do not have a copy of the paper for references, the calculations done for each one are described in this project's <a href="https://github.com/nairnj/PressCLTPanel/wiki">Wiki</a> (see calculation list by number in the index of wiki pages).
+When the code runs, it first asks which model calculations to run. Enter modeling style using figure number in the paper that plotted resuts for that style (2 to 9). If you do not have a copy of the paper for reference, the calculations done for each entry are described in this project's <a href="https://github.com/nairnj/PressCLTPanel/wiki">Wiki pages</a> (see modeling style by number in the index of wiki pages).
 
-Each option may ask for more input. When all input is done, the calculations will be run and results printed to the console as explained in the next section.
+Each option may ask for more input. Enter a value (*or enter return to use a default value if available). After all input is preovided, the calculations will run and results will be printed to the console as explained in the next section.
 
-The provided code reproduces calculations given in the paper figures. The code, however, can extend to any other parameters relevant to your experimental or plant process conditions. To learn how to run the models in the paper with different parameters, visit the <a href="https://github.com/nairnj/PressCLTPanel/wiki">Home</a> page of this project's wiki pages.
+The provided code reproduces calculations given in the paper figures. The code, however, can extend to any other parameters relevant to your experimental or plant process conditions. To learn how to run the models in the paper with different parameters, see this projects's <a href="https://github.com/nairnj/PressCLTPanel/wiki">Wiki pages</a>.
 
 ## Tabular Output
 
@@ -46,9 +46,11 @@ The easiest way to plot the results is to copy from after line starting in "Copy
 
 If you are using a PC (or do not want to purchase PublishPlot), you can alternatively paste the coped tables into PublishPlotJ. A Java jar file for the PublishPlotJ Java app is included in the `software `folder. It has fewer features than PublishPlot but can plot all output results from this project.
 
-**Note**: Mathematica tables are output as {{x1,y1},{x2,y2},...{xn,yn}} and each data point can have multiple y values for multiple plots. You can copy and paste such Mathematica tables to a plot window in either PublishPlot or PublishPlotJ to plot all values in that table. You can use this feature to plots tables in the provided `MathModeling.nb` (or `MathModeling.pdf version) file to plot them. Anyone that uses Mathematica for other work can similarly plot tables of output using plotting software in this project. Once in PublishPlot (or PublishPlotJ), it is easier to annotate and export the plots than doing the same in Mathematica. The term "Publish" in the titles is because those apps are designed to create plots ready for publication. Mathematica (or Excel) plots typically need much customization to reach publication quality results.
+**Mathematica tables**: Commadns in Mathematica can generate tables with format {{x1,y1},{x2,y2},...{xn,yn}} and each data point can have multiple y values for multiple plots. You can copy and paste such Mathematica tables to a plot window in either PublishPlot or PublishPlotJ to plot all values in that table. You can use this feature to plots tables in the provided `MathModeling.nb` (or `MathModeling.pdf version) file to plot them. Anyone that uses Mathematica for other work can similarly plot tables of output using plotting software in this project. Once in PublishPlot (or PublishPlotJ), it is easier to annotate and export the plots than doing the same in Mathematica. The term "Publish" in the titles is because those apps are designed to create plots ready for publication. Mathematica (or Excel) plots typically need much customization to reach publication quality results.
 
 If you prefer to use different plotting tools, you can paste all output into a text file, import that file to spreadsheet software or other plotting software, and then plot with other tools. The software you chose will need to support import of comma-separated values and handle (or ignore) command lines starting in "#" at the start of each table.
+
+Finally, any user experienced in python programming (ir in directing AI to program for you), could change the output style to create plots instead of tables. We found it faster to paste tables into good plotting software than to develop python plottins methds and then working out how to export the plots to publication-quality figures.
 
 ## Project Files
 
